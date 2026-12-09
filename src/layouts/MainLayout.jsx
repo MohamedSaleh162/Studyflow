@@ -201,7 +201,7 @@ export default function MainLayout() {
         bgcolor: 'background.default',
       }}
     >
-      {/* Topbar للموبايل */}
+      {/* Topbar للموبايل والتابلت */}
       <AppBar
         position="fixed"
         elevation={0}
@@ -370,8 +370,9 @@ export default function MainLayout() {
           component="main"
           sx={{
             flexGrow: 1,
-            p: { xs: 2, sm: 3, md: 4 },
-            pt: { xs: 9.5, md: 3.5 },
+            px: { xs: 2, sm: 3, md: 4 },
+            pb: { xs: 2, sm: 3, md: 4 },
+            pt: { xs: 9.5, sm: 10.5, md: 3.5 },
             maxWidth: 1180,
             width: '100%',
             mx: 'auto',

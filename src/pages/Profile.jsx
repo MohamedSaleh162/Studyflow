@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   Alert,
   Avatar,
@@ -52,6 +52,17 @@ export default function Profile() {
   const navigate = useNavigate();
 
   const [successMsg, setSuccessMsg] = useState('');
+
+  // إخفاء الإشعار تلقائياً بعد 10 ثواني
+  useEffect(() => {
+    if (!successMsg) return;
+
+    const timeout = setTimeout(() => {
+      setSuccessMsg('');
+    }, 10000);
+
+    return () => clearTimeout(timeout);
+  }, [successMsg]);
 
   // مودال تعديل البروفايل
   const [editOpen, setEditOpen] = useState(false);
